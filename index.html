@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: darkblue;
+            margin: 0;
+            padding: 20px;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .main {
+            text-align: center;
+            margin-bottom: 30px;
+            background-color: white;
+            width: 300px;
+            height: auto;
+            /* padding: 1px 0; */
+            border-radius: 10px;
+
+        }
+
+        .first img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-top: 20px;
+        }
+
+        .first h2 {
+            width: 300px;
+            /* padding: 20px; */
+        }
+
+        .first p {
+            font-size: 18px;
+            color: white;
+            background-color: darkblue;
+            width: 90px;
+            height: 20px;
+            margin: 0 auto;
+            text-align: center;
+            /* text-align: center; */
+        }
+
+        .profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid darkblue;
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        .profile h4 {
+            color: red;
+        }
+
+        footer p {
+            color: white;
+            background-color: darkblue;
+            width: 295px;
+            padding: 0 2px 2px 0;
+            /* height: 20px; */
+            justify-content: space-around;
+
+            /* padding-right: 9px; */
+        }
+
+            button {
+                padding: 10px 20px;
+                background-color: white;
+                color: darkblue;
+                border: 3px solid darkblue;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+    </style>
+</head>
+
+<body>
+    <button id="firstbtn" onclick="Past()">preview</button>
+    <div class="main">
+        <div class="first">
+            <img src="co-removebg-preview.png" alt="">
+            <h2>SQI COLLEGE OF ICT IBADAN </h2>
+            <p>STUDENT</p>
+        </div>
+        <div class="profile">
+            <img src="main1.jpg" alt="" id="picture">
+            <h3 id="userName">Williams Adams</h3>
+            <h4 id="course">Word Press</h4>
+            <p id="ID"> Student ID | 287938</p>
+        </div>
+        <footer>
+            <p>edu.sqi.ng</p>
+        </footer>
+    </div>
+    <button onclick="Next()">next</button>
+    
+</body>
+
+</html>
+<script>
+    let index = 0;
+    const profilePicture = document.getElementById('picture')
+    const userName = document.getElementById('userName')
+    const userCourse = document.getElementById('course')
+    const userId = document.getElementById('ID')
+    const IdArry = [
+        {
+            profilePicture: 'main2.jpg',
+            userName: 'sunmola Goodness Richard',
+            userCourse: 'Full-Stack Web Development',
+            userId: ' Student ID | 240280'
+        }, {
+            profilePicture: 'main3.jpg',
+            userName: 'Adeyemi Oluwaseun',
+            userCourse: 'ui/ux design',
+            userId: ' Student ID | 240281'
+        }, {
+            profilePicture: 'main4.jpg',
+            userName: 'Oluwafemi Oluwaseun',
+            userCourse: 'Graphic Design',
+            userId: ' Student ID | 240282'
+        }, {
+            profilePicture: 'main5.jpg',
+            userName: 'Oluwaseun Olamide',
+            userCourse: 'Data Science',
+            userId: ' Student ID |  240283'
+        }, {
+            profilePicture: 'main6.jpg',
+            userName: 'Damilola Olide',
+            userCourse: 'Data Analytics',
+            userId: ' Student ID | 240284'
+        }
+    ]
+    function Past() {
+        index--;
+        if (index < 0) {
+            index = IdArry.length - 1;
+        }
+        profilePicture.src = IdArry[index].profilePicture;
+        userName.textContent = IdArry[index].userName;
+        userCourse.textContent = IdArry[index].userCourse;
+        userId.textContent = IdArry[index].userId;
+    } 
+
+
+    function Next() {
+        index++;
+        if (index >= IdArry.length) {
+            index = 0;
+        }
+        profilePicture.src = IdArry[index].profilePicture;
+        userName.textContent = IdArry[index].userName;
+        userCourse.textContent = IdArry[index].userCourse;
+        userId.textContent = IdArry[index].userId;
+    }
+
+</script>
